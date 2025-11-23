@@ -1,0 +1,120 @@
+
+
+1. **Create table Employees (DDL)**
+
+CREATE TABLE Employees (
+  id INTEGER PRIMARY KEY,
+  name TEXT,
+  salary INTEGER
+);
+
+
+2. **Join — employee name + department name**
+
+
+SELECT e.name AS employee_name,
+       d.department_name
+FROM Employees e
+JOIN Departments d
+  ON e.department_id = d.department_id;
+
+
+3. **Employees who earn more than the average salary (aggregation + subquery)**
+
+
+SELECT *
+FROM Employees
+WHERE salary > (SELECT AVG(salary) FROM Employees);
+
+ Java (JDK 8–21 features) — code snippets
+
+4. Record `Product` and create an object
+
+public record Product(String name, double price) {}
+
+public class Main {
+    public static void main(String[] args) {
+        Product p = new Product("Laptop", 799.99);
+        System.out.println("Product: " + p.name() + ", Price: " + p.price());
+    }
+}
+
+ 5. **Switch expression that maps day name → "Weekday"/"Weekend"**
+
+
+public class DayExample {
+    public static String dayType(String day) {
+        return switch (day) {
+            case "Saturday", "Sunday" -> "Weekend";
+            default -> "Weekday";
+        };
+    }
+
+    public static void main(String[] args) {
+        System.out.println(dayType("Monday"));   // Weekday
+        System.out.println(dayType("Sunday"));   // Weekend
+    }
+}
+
+
+ 4. **Text block containing JSON and printing it**
+
+
+public class TextBlockExample {
+    public static void main(String[] args) {
+        String json = """
+            {
+              "status": "success",
+              "code": 200
+            }
+            """;
+        System.out.println(json);
+    }
+}
+```
+
+---
+
+5. Functional programming (Predicate / Consumer / Stream API)
+
+### Predicate — check username length > 5
+
+
+import java.util.function.Predicate;
+
+public class PredicateExample {
+    public static void main(String[] args) {
+        Predicate<String> validUsername = s -> s != null && s.length() > 5;
+        String sample = "sampleUser";
+        System.out.println(sample + " valid? " + validUsername.test(sample)); // true
+    }
+}
+
+6.Consumer — print square of a number (call with 5)
+
+import java.util.function.Consumer;
+
+public class ConsumerExample {
+    public static void main(String[] args) {
+        Consumer<Integer> printSquare = n -> System.out.println(n * n);
+        printSquare.accept(5); // prints 25
+    }
+}
+
+
+12.Stream API — filter even, multiply by 10, collect to List
+
+import java.util.List;
+import java.util.stream.Collectors;
+
+public class StreamExample {
+    public static void main(String[] args) {
+        List<Integer> numbers = List.of(1, 2, 3, 4, 5);
+        List<Integer> result = numbers.stream()
+                                      .filter(n -> n % 2 == 0)   // keep evens
+                                      .map(n -> n * 10)          // multiply by 10
+                                      .collect(Collectors.toList());
+        System.out.println(result); // [20, 40]
+    }
+}
+
